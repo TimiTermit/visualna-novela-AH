@@ -1,0 +1,222 @@
+$bg-dark: #1a1a1a;
+$bg-panel: rgba(20, 20, 25, 0.95);
+$text-primary: #e8e8e8;
+$text-secondary: #a0a0a0;
+$accent-gold: #c9a227;
+$accent-red: #8b0000;
+$accent-green: #2d5a27;
+$border-color: #3a3a3a;
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: $bg-dark;
+    color: $text-primary;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+#background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: background 0.5s ease;
+    
+    &.bg-military-base {
+        background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    }
+    
+    &.bg-transport {
+        background: linear-gradient(135deg, #4a4a4a 0%, #2c2c2c 100%);
+    }
+    
+    &.bg-border {
+        background: linear-gradient(135deg, #5d4e37 0%, #3d3225 100%);
+    }
+    
+    &.bg-camp {
+        background: linear-gradient(135deg, #3d3d3d 0%, #252525 100%);
+    }
+    
+    &.bg-village {
+        background: linear-gradient(135deg, #4a5a4a 0%, #2a3a2a 100%);
+    }
+    
+    &.bg-field {
+        background: linear-gradient(135deg, #5a6a4a 0%, #3a4a2a 100%);
+    }
+    
+    &.bg-ending {
+        background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+    }
+}
+
+#character-sprite {
+    position: absolute;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid $border-color;
+    border-radius: 8px;
+}
+
+#dialogue-box {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 900px;
+    min-height: 150px;
+    background: $bg-panel;
+    border: 2px solid $accent-gold;
+    border-radius: 8px;
+    padding: 20px 30px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    
+    #speaker-name {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: $accent-gold;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    #dialogue-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: $text-primary;
+    }
+}
+
+#choices-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+    
+    .choice-btn {
+        background: $bg-panel;
+        border: 2px solid $accent-gold;
+        color: $text-primary;
+        padding: 15px 40px;
+        font-size: 1rem;
+        font-family: 'Georgia', serif;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        min-width: 400px;
+        text-align: center;
+        
+        &:hover {
+            background: $accent-gold;
+            color: $bg-dark;
+            transform: scale(1.05);
+        }
+        
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+}
+
+#chapter-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    font-weight: bold;
+    color: $accent-gold;
+    text-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+    letter-spacing: 4px;
+    z-index: 200;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+#dialogue-box {
+    animation: slideUp 0.5s ease;
+}
+
+#choices-container .choice-btn {
+    animation: fadeIn 0.3s ease;
+    animation-fill-mode: both;
+    
+    @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.1}s;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    #dialogue-box {
+        width: 95%;
+        padding: 15px 20px;
+        
+        #speaker-name {
+            font-size: 1rem;
+        }
+        
+        #dialogue-text {
+            font-size: 0.95rem;
+        }
+    }
+    
+    #choices-container .choice-btn {
+        min-width: 280px;
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+    
+    #chapter-title {
+        font-size: 2rem;
+    }
+}
